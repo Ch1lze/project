@@ -1,0 +1,12 @@
+title: Система анализа ДТП
+lang: ru
+exclude:
+  - README.md
+  - hld.png
+  - hld.puml
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default

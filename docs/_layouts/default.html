@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}{% unless page.title == site.title %} · {{ site.title | escape }}{% endunless %}</title>
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">{{ site.title | escape }}</a>
+      <span>Документация</span>
+    </div>
+  </header>
+  <div class="wrap site-body">
+    <nav aria-label="Разделы документации">
+      <a href="index.html"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Обзор</a>
+      <a href="quick-start.html"{% if page.url == '/quick-start.html' %} aria-current="page"{% endif %}>Быстрый старт</a>
+      <a href="user-guide.html"{% if page.url == '/user-guide.html' %} aria-current="page"{% endif %}>Руководство</a>
+      <a href="faq.html"{% if page.url == '/faq.html' %} aria-current="page"{% endif %}>Вопросы и ответы</a>
+    </nav>
+    <main id="content">
+      <h1>{{ page.title | escape }}</h1>
+      {{ content }}
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  --ink: #203443;
+  --muted: #526876;
+  --link: #09655c;
+  --line: #dae5e4;
+  --tint: #edf6f3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+a { color: var(--link); text-underline-offset: 0.17em; }
+a:hover { text-decoration-thickness: 0.13em; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+.site-header { background: #f5faf8; border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 1rem; padding-block: 1.05rem; }
+.brand { font-size: 1.05rem; color: var(--ink); font-weight: 750; text-decoration: none; }
+.site-header span { color: var(--muted); font-size: 0.88rem; }
+.site-body { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 3rem; padding-block: 2.8rem 4rem; }
+nav { align-self: start; display: grid; gap: 0.25rem; }
+nav a { padding: 0.55rem 0.7rem; border-radius: 0.35rem; color: var(--muted); text-decoration: none; }
+nav a:hover, nav a[aria-current] { background: var(--tint); color: var(--link); }
+nav a[aria-current] { font-weight: 700; }
+main { max-width: 44rem; min-width: 0; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { margin: 0 0 1.25rem; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.035em; }
+h2 { margin: 2rem 0 0.65rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); font-size: 1.4rem; }
+h3 { margin-block: 1.3rem 0.4rem; font-size: 1.12rem; }
+p, ul, ol { margin-block: 0.7rem 1rem; }
+li + li { margin-top: 0.3rem; }
+code { font-size: 0.9em; background: var(--tint); border-radius: 0.2em; padding: 0.08em 0.25em; }
+pre { padding: 0.85rem 1rem; overflow: auto; background: #f2f6f6; border-radius: 0.4rem; border: 1px solid var(--line); }
+pre code { padding: 0; background: transparent; }
+.skip { position: fixed; left: 1rem; top: 0; padding: 0.5rem 0.75rem; background: white; transform: translateY(-150%); }
+.skip:focus { transform: translateY(0.5rem); }
+
+@media (max-width: 44rem) {
+  .site-body { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.2rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--line); }
+}
